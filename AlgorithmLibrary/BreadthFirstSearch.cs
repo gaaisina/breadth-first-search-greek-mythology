@@ -16,6 +16,8 @@ public class BreadthFirstSearch<T>
         // add the starting node to the queue
         queue.Enqueue(start);
 
+
+
         while (queue.Count > 0)
         {
             // remove the vertex from the 
@@ -31,6 +33,8 @@ public class BreadthFirstSearch<T>
                 {
                     queue.Enqueue(neighbour);
                 }
+
+        
             }
         }
 

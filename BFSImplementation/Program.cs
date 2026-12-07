@@ -9,15 +9,32 @@ using DataStructureLibrary.Graph;class Program
     {
         Console.WriteLine("BFS porject");
         Graph<string> graph = new Graph<string>();
-        Vertex<string> v1 = graph.AddVertex("Gaia", "top");
-        Vertex<string> v2 = graph.AddVertex("Chaos", "chaos");
-        Vertex<string> v3 = graph.AddVertex("Uranus", "uranus");
-        Vertex<string> v4 = graph.AddVertex("Cronus", "cronus");
+        Vertex<string> gaia = graph.AddVertex("Gaia", "top");
+        Vertex<string> chaos = graph.AddVertex("Chaos", "chaos");
+        Vertex<string> uranus = graph.AddVertex("Uranus", "uranus");
+        Vertex<string> cronus = graph.AddVertex("Cronus", "cronus");
+        Vertex<string> rhea = graph.AddVertex("Rhea", "top");
+        Vertex<string> zeus = graph.AddVertex("Zeus", "top");
+        Vertex<string> athena = graph.AddVertex("Athena", "top");
+        Vertex<string> hera = graph.AddVertex("Hera", "top");
         // edges
-        graph.AddEdge(v1, v2);
-        graph.AddEdge(v1, v3);
-        graph.AddEdge(v1, v4);
-        graph.PrintGraph();
+        graph.AddEdge(chaos, gaia);
+        graph.AddEdge(gaia, uranus);
+        graph.AddEdge(gaia, cronus);
+        graph.AddEdge(uranus, cronus);
+        graph.AddEdge(cronus, rhea);
+        graph.AddEdge(cronus, zeus);
+        graph.AddEdge(rhea, zeus);
+        graph.AddEdge(zeus, hera);
+        graph.AddEdge(zeus, athena);
+        //graph.PrintGraph();
 
+        List<Vertex<string>> result = BreadthFirstSearch<string>.BFSearch(chaos, graph);
+
+
+        foreach(Vertex<string> way in result)
+        {
+            Console.WriteLine(way.Name);
+        };
     }
 }
