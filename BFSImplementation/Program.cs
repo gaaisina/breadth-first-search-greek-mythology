@@ -51,17 +51,24 @@ using DataStructureLibrary.Graph;class Program
         graph.AddEdge(aphrodite, hephaestus);
         graph.AddEdge(aphrodite, ares);
 
-        //graph.PrintGraph();
+        // prints out the graph information
+        graph.PrintGraph();
 
-        //List<Vertex<string>> res = BreadthFirstSearch<string>.bfSearch(apollo, graph);
+        // BFS algorithm, prints out all reachable vertices
 
-        //foreach(Vertex<string> way in res)
-        //{
-          //  Console.WriteLine(way.Name + " - " );
-        //};
+        List<Vertex<string>> result = BreadthFirstSearch<string>.bfSearch(apollo, graph);
+        Console.WriteLine($"All vertices reached by BFS from {apollo.Name}");
 
-       
-        List<Vertex<string>> path = BreadthFirstSearch<string>.findPath(zeus, kronos, graph);
+        foreach(Vertex<string> vertex in result)
+        {
+           Console.WriteLine(vertex.Name + " - " + vertex.Role);
+        };
+
+        // finds the shortest path, prints out the steps
+        List<Vertex<string>> path = BreadthFirstSearch<string>.findPath(hephaestus, demeter, graph);
+
+        Console.WriteLine("==============================");
+        Console.WriteLine($"How {hephaestus.Name} and {demeter.Name} connected:");
 
         if(path.Count == 0)
         {
@@ -71,7 +78,7 @@ using DataStructureLibrary.Graph;class Program
         {
             foreach(Vertex<string> vertex in path)
             {
-                Console.Write(vertex.Name + " ->");
+                Console.Write(vertex.Name + " -> ");
             }
         }
     }
