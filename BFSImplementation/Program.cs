@@ -60,11 +60,8 @@ using DataStructureLibrary.Graph;class Program
           //  Console.WriteLine(way.Name + " - " );
         //};
 
-        Console.WriteLine("Enter name of a god:");
-        //Vertex<string> name1 = Convert.ToString(Console.ReadLine());
-
-
-        List<Vertex<string>> path = BreadthFirstSearch<string>.relationSearch(zeus, kronos, graph);
+       
+        List<Vertex<string>> path = BreadthFirstSearch<string>.findPath(zeus, kronos, graph);
 
         if(path.Count == 0)
         {

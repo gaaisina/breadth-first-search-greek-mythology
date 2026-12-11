@@ -49,7 +49,7 @@ public class BreadthFirstSearch<T>
         return visited;
     }
 
-    public static List<Vertex<T>> relationSearch(Vertex<T> start, Vertex<T> end, Graph<T> graph)
+    public static List<Vertex<T>> findPath(Vertex<T> start, Vertex<T> end, Graph<T> graph)
     {
         List<Vertex<T>> visited = new List<Vertex<T>>();
 
