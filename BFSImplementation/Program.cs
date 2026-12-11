@@ -53,7 +53,7 @@ using DataStructureLibrary.Graph;class Program
 
         //graph.PrintGraph();
 
-        //List<Vertex<string>> res = BreadthFirstSearch<string>.BFSearch(apollo, graph);
+        //List<Vertex<string>> res = BreadthFirstSearch<string>.bfSearch(apollo, graph);
 
         //foreach(Vertex<string> way in res)
         //{
@@ -64,7 +64,7 @@ using DataStructureLibrary.Graph;class Program
         //Vertex<string> name1 = Convert.ToString(Console.ReadLine());
 
 
-        List<Vertex<string>> path = BreadthFirstSearch<string>.FindPath(zeus, kronos, graph);
+        List<Vertex<string>> path = BreadthFirstSearch<string>.relationSearch(zeus, kronos, graph);
 
         if(path.Count == 0)
         {

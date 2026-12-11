@@ -15,13 +15,13 @@ public class Graph<T>
     }
 
     // Adding a vertex
-    public Vertex<T> AddVertex(string name, T data)
+    public Vertex<T> AddVertex(string name, T role)
     {
         Vertex<T>? v = HasVertex(name);
 
         if(v == null)
         {
-            Vertex<T> newV = new Vertex<T>((uint)_vertices.Count, name, data);
+            Vertex<T> newV = new Vertex<T>((uint)_vertices.Count, name, role);
             _vertices.AddLast(newV);
 
             return newV;
