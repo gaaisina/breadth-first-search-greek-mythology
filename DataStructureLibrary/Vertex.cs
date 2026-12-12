@@ -4,11 +4,11 @@ public class Vertex<T>
 {
     public uint Id;
     public string Name;
-    public T Role;
-    public Vertex(uint id, string name, T role)
+    public T Data;
+    public Vertex(uint id, string name, T data)
     {
         Id = id;
         Name = name;
-        Role = role;
+        Data = data;
     }
 }

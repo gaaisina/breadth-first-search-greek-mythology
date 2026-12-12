@@ -17,6 +17,9 @@ Contains the algorithm, uses the graph. Has two methods: BFS - the lagorithm imp
 3. Implementation.
 Builds and prints out the graph, calls the algorithm functions. 
 
+## Class diagram
+![Class diagram](docs/class_diagram.jpeg)
+
 ## Additional Features
 No additional features.
 

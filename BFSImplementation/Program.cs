@@ -3,11 +3,12 @@
 using System.Diagnostics;
 using AlgorithmLibrary;
 using AlgorithmLibrary.BreadthFirstSearch;
-using DataStructureLibrary.Graph;class Program
+using DataStructureLibrary.Graph;
+class Program
 {
     static void Main()
     {
-        Console.WriteLine("BFS porject");
+        Console.WriteLine("Graph: ");
         Graph<string> graph = new Graph<string>();
         Vertex<string> kronos = graph.AddVertex("Kronos", "king of the Titans");
         Vertex<string> rhea = graph.AddVertex("Rhea", "mother of the gods");
@@ -48,27 +49,23 @@ using DataStructureLibrary.Graph;class Program
         graph.AddEdge(zeus, ares);
         graph.AddEdge(hera, ares);
         graph.AddEdge(hera, hephaestus);
+        graph.AddEdge(apollo,artemis);
         graph.AddEdge(aphrodite, hephaestus);
         graph.AddEdge(aphrodite, ares);
 
         // prints out the graph information
         graph.PrintGraph();
 
-        // BFS algorithm, prints out all reachable vertices
-
-        List<Vertex<string>> result = BreadthFirstSearch<string>.bfSearch(apollo, graph);
+        // BFS algorithm, prints out all reachable vertices with steps between them
         Console.WriteLine($"All vertices reached by BFS from {apollo.Name}");
-
-        foreach(Vertex<string> vertex in result)
-        {
-           Console.WriteLine(vertex.Name + " - " + vertex.Role);
-        };
+        PrintBFSeachSteps(apollo, graph);
+        
 
         // finds the shortest path, prints out the steps
-        List<Vertex<string>> path = BreadthFirstSearch<string>.findPath(hephaestus, demeter, graph);
+        List<Vertex<string>> path = BreadthFirstSearch<string>.FindPath(apollo, hades, graph);
 
         Console.WriteLine("==============================");
-        Console.WriteLine($"How {hephaestus.Name} and {demeter.Name} connected:");
+        Console.WriteLine($"How {apollo.Name} and {hades.Name} connected:");
 
         if(path.Count == 0)
         {
@@ -80,6 +77,21 @@ using DataStructureLibrary.Graph;class Program
             {
                 Console.Write(vertex.Name + " -> ");
             }
+        }
+        
+    }
+
+    static void PrintBFSeachSteps(Vertex<string> start, Graph<string> graph)
+    {
+        List<Vertex<string>> result = BreadthFirstSearch<string>.BFSearch(start, graph);
+
+        foreach (Vertex<string> currentVertex in result) {
+
+            List<Vertex<string>> path = BreadthFirstSearch<string>.FindPath(start, currentVertex, graph);
+
+            int steps = path.Count - 1;
+
+            Console.WriteLine($"{currentVertex.Name} ({currentVertex.Data}) - {steps} steps");
         }
     }
 }
